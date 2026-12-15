@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Donate Lunar</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header><div class="top"><div class="brand"><div class="logo">☾</div>DONATE LUNAR</div><button class="secondary" id="adminOpen">⚙ Админ-панель</button></div></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">Игровые товары и цифровые подписки</div><h1>Пополняй. Играй.<br><span style="color:#b8a5ff">Наслаждайся.</span></h1><p>Выбирай нужную категорию, находи товар и оформляй заказ удобным способом.</p></section>
+<div class="toolbar"><input id="search" class="search" placeholder="Поиск товара или категории…"></div>
+<nav class="tabs" id="tabs"></nav>
+<div class="section-title"><h2 id="catalogTitle">Каталог товаров</h2><span class="muted" id="count"></span></div>
+<div class="grid" id="products"></div>
+</main>
+<footer>© <span id="year"></span> DONATE LUNAR · Цифровые товары</footer>
+
+<div class="overlay" id="loginModal"><div class="modal" style="max-width:400px"><div class="modal-head"><h2>Вход администратора</h2><button class="secondary small" data-close="loginModal">✕</button></div><p class="muted">Введите пароль для управления каталогом.</p><div class="field"><label>Пароль</label><input id="adminPass" type="password" placeholder="Пароль"></div><p id="loginError" style="color:var(--danger);display:none">Неверный пароль.</p><div style="display:flex;justify-content:flex-end;margin-top:14px"><button id="loginBtn">Войти</button></div></div></div>
+
+<div class="overlay" id="adminModal"><div class="modal"><div class="modal-head"><h2>⚙ Админ-панель</h2><div style="display:flex;gap:8px"><button class="secondary small" id="logoutBtn">Выйти</button><button class="secondary small" data-close="adminModal">✕</button></div></div>
+<div class="notice">Изменения сохраняются в этом браузере. Фото хранятся локально, поэтому для большого количества изображений лучше использовать серверное хранилище.</div>
+<div class="form-grid">
+<div class="field"><label>Название категории</label><input id="catName" placeholder="Например, Minecraft"></div>
+<div class="field" style="align-self:end"><button id="addCat">＋ Добавить категорию</button></div>
+<div class="field full"><label>Товар (оставь пустым для добавления только категории)</label><input id="pName" placeholder="Например, 1000 UC"></div>
+<div class="field"><label>Категория товара</label><select id="pCat"></select></div>
+<div class="field"><label>Цена</label><input id="pPrice" placeholder="Например, 310 руб."></div>
+<div class="field"><label>Ссылка для покупки</label><input id="pLink" placeholder="https://t.me/..."></div>
+<div class="field"><label>Фото товара</label><input id="pImage" type="file" accept="image/*"></div>
+<div class="field full"><label>Описание (необязательно)</label><textarea id="pDesc" rows="2" placeholder="Краткое описание"></textarea></div>
+<div class="field full"><button id="saveProduct">＋ Добавить товар</button><button class="secondary" id="cancelEdit" style="display:none">Отменить редактирование</button></div>
+</div>
+<h3 style="margin:22px 0 8px">Категории</h3><div class="admin-list" id="adminCats"></div>
+<h3 style="margin:22px 0 8px">Товары</h3><div class="admin-list" id="adminProducts"></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:18px"><button class="secondary" id="exportData">Экспорт каталога</button><label class="secondary" style="padding:10px 14px;border-radius:12px;cursor:pointer;font-weight:700">Импорт каталога<input type="file" id="importData" accept="application/json" hidden></label></div>
+</div></div>
+
+<script src="assets/script.js" defer></script>
+</body></html>
